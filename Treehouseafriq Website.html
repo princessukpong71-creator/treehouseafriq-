@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treehouseafriq | Elevated Afro-Contemporary Dining in Old GRA, Port Harcourt</title>
+    <meta name="description" content="Experience Treehouseafriq at 1 Moscow Rd, Old GRA (beside NBA House), Port Harcourt. 4.5★ rated Afro-contemporary cuisine, canopy dining, and signature cocktails.">
+    
+    <!-- Google Fonts: Cormorant Garamond for luxury editorial headings & Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        canopy: {
+                            950: '#08120e',
+                            900: '#0d1f18',
+                            800: '#143025',
+                            700: '#1c4435',
+                            600: '#275c48',
+                        },
+                        amberwood: {
+                            300: '#f3c677',
+                            400: '#e5a94c',
+                            500: '#d48c2a',
+                            600: '#b36f19',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-canopy-950 text-stone-100 font-sans antialiased selection:bg-amberwood-500 selection:text-canopy-950 overflow-x-hidden">
+
+    <!-- Top Info & Live Status Bar -->
+    <div class="bg-canopy-900/90 border-b border-emerald-900/50 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-2">
+                <span id="live-status-dot" class="h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="live-status-text" class="font-medium text-stone-200">Checking hours...</span>
+            </div>
+            <div class="hidden sm:flex items-center space-x-6 text-stone-300">
+                <span><i class="fa-solid fa-location-dot text-amberwood-400 mr-1.5"></i>1 Moscow Rd, Old GRA, Port Harcourt</span>
+                <a href="tel:+2349111122007" class="hover:text-amberwood-400 transition-colors">
+                    <i class="fa-solid fa-phone text-amberwood-400 mr-1.5"></i>0911 112 2007
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <header class="sticky top-0 z-40 bg-canopy-950/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberwood-400 to-amberwood-600 flex items-center justify-center text-canopy-950 shadow-lg shadow-amberwood-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-white block leading-none">Treehouseafriq</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Old GRA • Port Harcourt</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-300">
+                    <a href="#about" class="hover:text-amberwood-400 transition-colors">The Canopy</a>
+                    <a href="#menu" class="hover:text-amberwood-400 transition-colors">Menu</a>
+                    <a href="#reviews" class="hover:text-amberwood-400 transition-colors">Reviews (4.5★)</a>
+                    <a href="#location" class="hover:text-amberwood-400 transition-colors">Hours & Location</a>
+                </nav>
+
+                <!-- Desktop & Mobile Action Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openBookingModal()" class="bg-gradient-to-r from-amberwood-400 to-amberwood-500 hover:from-amberwood-300 hover:to-amberwood-400 text-canopy-950 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-lg shadow-amberwood-500/20 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        Reserve a Table
+                    </button>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-stone-200 hover:bg-white/10">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-canopy-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-white/5 hover:text-amberwood-400">The Canopy Experience</a>
+            <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-white/5 hover:text-amberwood-400">Curated Menu</a>
+            <a href="#reviews" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-white/5 hover:text-amberwood-400">Guest Reviews (4.5★)</a>
+            <a href="#location" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-white/5 hover:text-amberwood-400">Location & Hours</a>
+            <div class="pt-3 grid grid-cols-2 gap-3 px-2">
+                <a href="tel:+2349111122007" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/10 text-white text-sm font-medium">
+                    <i class="fa-solid fa-phone text-amberwood-400"></i> Call Now
+                </a>
+                <a href="https://wa.me/2349111122007?text=Hello%20Treehouseafriq!%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[88vh] flex items-center py-16 sm:py-24 overflow-hidden">
+        <!-- Layered Background Image with Warm Forest Vignette -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0d1f18/e5a94c?text=Treehouseafriq+Old+GRA';"
+                 alt="Treehouseafriq warm evening ambiance" 
+                 class="w-full h-full object-cover object-center scale-105 opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-t from-canopy-950 via-canopy-950/80 to-canopy-900/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-canopy-950 via-canopy-950/70 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Social Proof & Tier Badges -->
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-amberwood-300">
+                        <i class="fa-solid fa-star text-amberwood-400"></i>
+                        <span>4.5 ★ (71 Verified Reviews)</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 backdrop-blur-md border border-emerald-700/40 text-xs sm:text-sm font-medium text-emerald-200">
+                        <span>₦20,000 – ₦30,000 per person</span>
+                    </div>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08] tracking-tight mb-6">
+                    Elevated Afro-Contemporary Dining Above the Canopy.
+                </h1>
+                
+                <p class="text-base sm:text-lg text-stone-300 leading-relaxed mb-8 max-w-2xl">
+                    Nestled in the serene heart of <span class="text-white font-medium">Old GRA, Port Harcourt</span> (1 Moscow Rd, beside NBA House), Treehouseafriq blends lush architectural warmth, bold Nigerian-inspired culinary craft, and artisanal cocktails.
+                </p>
+
+                <!-- Primary CTAs -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+                    <button onclick="openBookingModal()" class="flex items-center justify-center gap-3 bg-gradient-to-r from-amberwood-400 to-amberwood-500 hover:from-amberwood-300 hover:to-amberwood-400 text-canopy-950 font-bold px-7 py-4 rounded-2xl shadow-xl shadow-amberwood-500/20 transition-all cursor-pointer text-base">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Reserve via WhatsApp</span>
+                    </button>
+                    <a href="#menu" class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 text-white font-semibold px-7 py-4 rounded-2xl transition-all text-base">
+                        <span>Explore Menu</span>
+                        <i class="fa-solid fa-arrow-down text-sm text-amberwood-400"></i>
+                    </a>
+                </div>
+
+                <!-- Quick Metadata Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-white/10 text-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-amberwood-400">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider">Today's Opening</p>
+                            <p id="hero-hours-summary" class="text-white font-medium mt-0.5">Opens 11:00 AM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-amberwood-400">
+                            <i class="fa-solid fa-map-pin"></i>
+                        </div>
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider">Old GRA Landmark</p>
+                            <p class="text-white font-medium mt-0.5">1 Moscow Rd (beside NBA House)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-amberwood-400">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <div>
+                            <p class="text-stone-400 text-xs uppercase tracking-wider">Direct Concierge</p>
+                            <a href="tel:+2349111122007" class="text-white hover:text-amberwood-400 font-medium mt-0.5 block">0911 112 2007</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / The Treehouse Experience -->
+    <section id="about" class="py-20 sm:py-28 bg-canopy-900/40 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Image Composition -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x750/143025/e5a94c?text=Canopy+Terrace';"
+                                 alt="Treehouseafriq wooden canopy interior" 
+                                 class="rounded-3xl w-full h-64 sm:h-80 object-cover border border-white/10 shadow-2xl">
+                            <div class="p-5 rounded-3xl bg-canopy-800/80 border border-emerald-700/30 backdrop-blur-md">
+                                <p class="font-serif text-3xl font-bold text-amberwood-400">4.5 / 5.0</p>
+                                <p class="text-xs text-stone-300 mt-1">Rated across 71 guest experiences in Port Harcourt</p>
+                            </div>
+                        </div>
+                        <div class="pt-8 space-y-4">
+                            <div class="p-5 rounded-3xl bg-amberwood-500/10 border border-amberwood-400/20">
+                                <i class="fa-solid fa-utensils text-amberwood-400 text-xl mb-2"></i>
+                                <p class="text-sm font-semibold text-white">Afro-Fusion Craft</p>
+                                <p class="text-xs text-stone-300 mt-1">Locally sourced Rivers seafood & flame-kissed cuts.</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x750/143025/e5a94c?text=Signature+Plating';"
+                                 alt="Afro-contemporary signature dish" 
+                                 class="rounded-3xl w-full h-64 sm:h-80 object-cover border border-white/10 shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Our Sanctuary in Old GRA</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+                        Where Timber Architecture Meets Modern Nigerian Gastronomy.
+                    </h2>
+                    <p class="text-stone-300 leading-relaxed text-base">
+                        Designed as an intimate urban escape beside NBA House on Moscow Road, Treehouseafriq invites you to dine amidst warm natural wood textures, lush foliage, and ambient golden lighting.
+                    </p>
+                    <p class="text-stone-300 leading-relaxed text-base">
+                        Whether you are hosting an executive lunch, celebrating an evening milestone on our elevated canopy deck, or unwinding over smoky suya-spiced grills and botanical cocktails, every detail is curated for unhurried indulgence.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <h3 class="font-semibold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-tree text-amberwood-400"></i> Open-Air Canopy Deck
+                            </h3>
+                            <p class="text-xs text-stone-400 mt-1.5">Breezy elevated timber terrace ideal for sunset cocktails and evening dining.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <h3 class="font-semibold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-couch text-amberwood-400"></i> Intimate Indoor Lounge
+                            </h3>
+                            <p class="text-xs text-stone-400 mt-1.5">Climate-controlled plush seating tailored for business lunches & private dinners.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Culinary Highlights</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Curated Menu</h2>
+                <p class="text-stone-400 text-sm sm:text-base mt-3">
+                    Average guest spend: <span class="text-amberwood-300 font-medium">₦20,000 – ₦30,000 per person</span>. Crafted fresh to order with bold West African flavours.
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" role="tablist">
+                <button onclick="filterMenu('all')" data-category="all" class="menu-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-amberwood-400 text-canopy-950">
+                    All Selections
+                </button>
+                <button onclick="filterMenu('starters')" data-category="starters" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/5 text-stone-300 hover:bg-white/10 border border-white/10">
+                    Starters & Small Chops
+                </button>
+                <button onclick="filterMenu('mains')" data-category="mains" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/5 text-stone-300 hover:bg-white/10 border border-white/10">
+                    Signature Grills & Mains
+                </button>
+                <button onclick="filterMenu('fusion')" data-category="fusion" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/5 text-stone-300 hover:bg-white/10 border border-white/10">
+                    Afro-Fusion Specials
+                </button>
+                <button onclick="filterMenu('drinks')" data-category="drinks" class="menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/5 text-stone-300 hover:bg-white/10 border border-white/10">
+                    Cocktails & Mocktails
+                </button>
+            </div>
+
+            <!-- Menu Grid (Populated via JS for smooth filtering) -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Items rendered dynamically -->
+            </div>
+
+            <!-- Bottom Menu CTA -->
+            <div class="mt-14 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-canopy-900 to-canopy-800 border border-emerald-700/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-white">Planning a Group Dinner or Celebration?</h3>
+                    <p class="text-stone-300 text-sm mt-1">Message our Old GRA team on WhatsApp for the full seasonal menu, wine list, and bespoke table setups.</p>
+                </div>
+                <a href="https://wa.me/2349111122007?text=Hello%20Treehouseafriq!%20Can%20you%20please%20share%20your%20full%20menu%20and%20drinks%20list%3F" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3.5 rounded-2xl transition-all shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Request Full Menu</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guest Reviews Section -->
+    <section id="reviews" class="py-20 sm:py-28 bg-canopy-900/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Guest Impressions</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Loved in Port Harcourt</h2>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-serif font-bold text-amberwood-400">4.5</div>
+                    <div>
+                        <div class="flex text-amberwood-400 text-sm gap-0.5">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="text-xs text-stone-300 mt-1">Based on <strong class="text-white">71 reviews</strong> • ₦20k–₦30k tier</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-canopy-950/80 border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amberwood-400 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-stone-500">Verified Diner</span>
+                        </div>
+                        <p class="text-stone-200 text-sm leading-relaxed italic">
+                            "Easily one of the best aesthetics in Old GRA. The wooden treehouse vibe feels secluded and upscale right off Moscow Road. Their grilled prawns and smoky jollof risotto were unforgettable."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-amberwood-500/20 text-amberwood-300 flex items-center justify-center font-bold text-sm">CO</div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Chinedu O.</p>
+                            <p class="text-xs text-stone-400">Dinner • ₦20,000–30,000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-canopy-950/80 border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amberwood-400 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-stone-500">Verified Diner</span>
+                        </div>
+                        <p class="text-stone-200 text-sm leading-relaxed italic">
+                            "Attentive staff, great music volume where you can actually hold a conversation, and the cocktails are properly crafted. Easy to locate right beside NBA House."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold text-sm">TW</div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Tamuno W.</p>
+                            <p class="text-xs text-stone-400">Evening Lounge • ₦20,000–30,000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-canopy-950/80 border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amberwood-400 text-xs gap-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <span class="text-xs text-stone-500">Verified Diner</span>
+                        </div>
+                        <p class="text-stone-200 text-sm leading-relaxed italic">
+                            "Visited for a Friday lunch meeting and returned on Saturday night. The canopy lighting after dark transforms the whole space. Worth every Naira for the ambiance and plating."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-amberwood-500/20 text-amberwood-300 flex items-center justify-center font-bold text-sm">AE</div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Amaka E.</p>
+                            <p class="text-xs text-stone-400">Lunch & Cocktails • ₦20,000–30,000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location, Opening Hours & Quick Reservation Card -->
+    <section id="location" class="py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left: Address & Weekly Schedule -->
+                <div class="lg:col-span-6 p-6 sm:p-10 rounded-3xl bg-canopy-900/70 border border-white/10 flex flex-col justify-between space-y-8">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Visit Us</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Location & Opening Hours</h2>
+                        
+                        <div class="mt-6 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-amberwood-500/20 text-amberwood-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-white">Treehouseafriq</h3>
+                                <p class="text-stone-300 text-sm mt-1">1 Moscow Rd, Old GRA (beside NBA House), Port Harcourt, 500241, Rivers</p>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Treehouseafriq+1+Moscow+Rd+Old+GRA+Port+Harcourt" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-amberwood-400 hover:text-amberwood-300 text-xs font-semibold mt-2.5">
+                                    <span>Open in Google Maps</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Hours Table -->
+                        <div class="mt-8">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-300">Weekly Schedule</h3>
+                                <span id="schedule-badge" class="text-xs px-2.5 py-1 rounded-full bg-white/10 text-stone-200 font-medium">Loading...</span>
+                            </div>
+                            <ul id="hours-list" class="space-y-2 text-sm">
+                                <!-- Rendered via JS to highlight current day -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Direct Contact Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-white/10">
+                        <a href="tel:+2349111122007" class="flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold text-sm transition-all">
+                            <i class="fa-solid fa-phone text-amberwood-400"></i>
+                            <span>Call 0911 112 2007</span>
+                        </a>
+                        <a href="https://wa.me/2349111122007?text=Hello%20Treehouseafriq!%20I'd%20like%20to%20book%20a%20table." target="_blank" rel="noopener" class="flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all shadow-lg shadow-emerald-900/40">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>WhatsApp Concierge</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Embedded Interactive Reservation Form -->
+                <div class="lg:col-span-6 p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-canopy-900 to-canopy-950 border border-amberwood-400/25 shadow-2xl">
+                    <span class="text-xs uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Instant Table Booking</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Reserve Your Table</h2>
+                    <p class="text-stone-400 text-sm mt-2 mb-6">Complete your preferences below to send an instant reservation request directly to our host desk on WhatsApp.</p>
+
+                    <form onsubmit="handleReservationSubmit(event, 'inline')" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1.5">Full Name *</label>
+                                <input type="text" name="guestName" required placeholder="e.g. Tunde Bakare" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-amberwood-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1.5">Phone Number *</label>
+                                <input type="tel" name="guestPhone" required placeholder="e.g. 0803 000 0000" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-amberwood-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1.5">Date *</label>
+                                <input type="date" name="resDate" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400 [color-scheme:dark]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1.5">Time *</label>
+                                <select name="resTime" required class="w-full px-4 py-3 rounded-xl bg-canopy-900 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                                    <option value="11:30 AM">11:30 AM (Tue–Fri)</option>
+                                    <option value="1:00 PM">1:00 PM</option>
+                                    <option value="3:00 PM">3:00 PM</option>
+                                    <option value="5:30 PM">5:30 PM</option>
+                                    <option value="7:00 PM" selected>7:00 PM</option>
+                                    <option value="8:30 PM">8:30 PM</option>
+                                    <option value="9:30 PM">9:30 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1.5">Guests *</label>
+                                <select name="resGuests" required class="w-full px-4 py-3 rounded-xl bg-canopy-900 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                                    <option value="2 Guests">2 Guests</option>
+                                    <option value="3 Guests">3 Guests</option>
+                                    <option value="4 Guests">4 Guests</option>
+                                    <option value="6 Guests">6 Guests</option>
+                                    <option value="8+ VIP Group">8+ VIP Group</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1.5">Seating Preference</label>
+                            <select name="resSeating" class="w-full px-4 py-3 rounded-xl bg-canopy-900 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                                <option value="Elevated Canopy Deck">Elevated Canopy Deck (Open-Air)</option>
+                                <option value="Indoor Timber Lounge">Indoor Timber Lounge (AC)</option>
+                                <option value="Private Corner Booth">Private Corner Booth</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-stone-300 mb-1.5">Special Requests (Optional)</label>
+                            <input type="text" name="resNotes" placeholder="Birthday celebration, dietary preference, etc." class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-white placeholder-stone-500 text-sm focus:outline-none focus:border-amberwood-400">
+                        </div>
+
+                        <button type="submit" class="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-amberwood-400 to-amberwood-500 hover:from-amberwood-300 hover:to-amberwood-400 text-canopy-950 font-bold py-4 px-6 rounded-2xl shadow-xl shadow-amberwood-500/20 transition-all cursor-pointer mt-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Confirm & Send via WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-canopy-950 border-t border-white/10 pt-14 pb-24 sm:pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amberwood-500 flex items-center justify-center text-canopy-950">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Treehouseafriq</span>
+                    </div>
+                    <p class="text-stone-400 text-sm mt-3 max-w-md">
+                        1 Moscow Rd, Old GRA (beside NBA House), Port Harcourt, 500241, Rivers • 4.5★ (71 Reviews) • ₦20,000–30,000 per person
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="tel:+2349111122007" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-stone-200 transition-colors">
+                        <i class="fa-solid fa-phone text-amberwood-400 mr-2"></i>0911 112 2007
+                    </a>
+                    <a href="https://wa.me/2349111122007" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-stone-200 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i>WhatsApp
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Treehouseafriq+1+Moscow+Rd+Old+GRA+Port+Harcourt" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-stone-200 transition-colors">
+                        <i class="fa-solid fa-diamond-turn-right text-amberwood-400 mr-2"></i>Directions
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>© <span id="current-year"></span> Treehouseafriq Port Harcourt. All rights reserved.</p>
+                <p>Tue–Fri: 11 AM – 11 PM • Mon, Sat–Sun: 1 PM – 11 PM</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Quick-Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 z-30 sm:hidden bg-canopy-950/95 backdrop-blur-lg border-t border-white/10 p-3 grid grid-cols-3 gap-2">
+        <a href="tel:+2349111122007" class="flex flex-col items-center justify-center py-2 rounded-xl bg-white/5 text-stone-200 text-xs font-medium">
+            <i class="fa-solid fa-phone text-amberwood-400 mb-1"></i>Call
+        </a>
+        <button onclick="openBookingModal()" class="flex flex-col items-center justify-center py-2 rounded-xl bg-amberwood-500 text-canopy-950 text-xs font-bold shadow-lg">
+            <i class="fa-solid fa-calendar-check mb-1"></i>Book Table
+        </button>
+        <a href="https://wa.me/2349111122007" target="_blank" rel="noopener" class="flex flex-col items-center justify-center py-2 rounded-xl bg-emerald-600 text-white text-xs font-medium">
+            <i class="fa-brands fa-whatsapp mb-1"></i>WhatsApp
+        </a>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-lg rounded-3xl bg-canopy-900 border border-amberwood-400/30 p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto">
+            <button onclick="closeBookingModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-stone-300 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-xs uppercase tracking-[0.25em] text-amberwood-400 font-semibold">Treehouseafriq Concierge</span>
+            <h3 class="font-serif text-3xl font-bold text-white mt-1">Reserve a Table</h3>
+            <p class="text-xs text-stone-400 mt-1 mb-5">1 Moscow Rd, Old GRA • Instant confirmation via WhatsApp (0911 112 2007)</p>
+
+            <form onsubmit="handleReservationSubmit(event, 'modal')" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Your Name *</label>
+                        <input type="text" name="guestName" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Phone Number *</label>
+                        <input type="tel" name="guestPhone" required placeholder="0911 112 2007" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Date *</label>
+                        <input type="date" name="resDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400 [color-scheme:dark]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Time *</label>
+                        <select name="resTime" required class="w-full px-3.5 py-2.5 rounded-xl bg-canopy-950 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                            <option value="11:30 AM">11:30 AM (Tue–Fri)</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="3:30 PM">3:30 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                            <option value="7:30 PM" selected>7:30 PM</option>
+                            <option value="9:00 PM">9:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Party Size *</label>
+                        <select name="resGuests" required class="w-full px-3.5 py-2.5 rounded-xl bg-canopy-950 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                            <option value="2 Guests">2 Guests</option>
+                            <option value="4 Guests">4 Guests</option>
+                            <option value="6 Guests">6 Guests</option>
+                            <option value="8+ VIP Table">8+ VIP Table</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-stone-300 mb-1">Seating Area</label>
+                        <select name="resSeating" class="w-full px-3.5 py-2.5 rounded-xl bg-canopy-950 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                            <option value="Canopy Deck">Canopy Deck</option>
+                            <option value="Indoor Lounge">Indoor Lounge</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-stone-300 mb-1">Occasion / Notes</label>
+                    <input type="text" name="resNotes" placeholder="Anniversary, business dinner, allergies..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white text-sm focus:outline-none focus:border-amberwood-400">
+                </div>
+
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-amberwood-400 to-amberwood-500 text-canopy-950 font-bold py-3.5 rounded-2xl shadow-lg cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Send Reservation to WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast-banner" class="fixed top-24 right-4 z-50 max-w-sm bg-canopy-900 border border-emerald-500/40 text-white px-5 py-4 rounded-2xl shadow-2xl transform translate-x-[150%] transition-transform duration-300 flex items-start gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5"></i>
+        <div>
+            <p class="font-semibold text-sm" id="toast-title">Reservation Prepared</p>
+            <p class="text-xs text-stone-300 mt-1" id="toast-message">Opening WhatsApp to confirm your table with Treehouseafriq...</p>
+        </div>
+    </div>
+
+    <script>
+        // Curated Menu Items calibrated to the ₦20,000 - ₦30,000 per person dining tier
+        const menuItems = [
+            {
+                name: "Suya-Glazed Tiger Prawns",
+                category: "starters",
+                price: "₦12,500",
+                tag: "Chef's Starter",
+                desc: "Chargrilled Bonny jumbo prawns basted in aromatic yaji spice butter, served with charred plantain purée and micro-herbs."
+            },
+            {
+                name: "Treehouse Artisanal Small Chops Platter",
+                category: "starters",
+                price: "₦14,000",
+                tag: "For Sharing",
+                desc: "Crispy duck spring rolls, peppered snail skewers, spiced puff-puff bites, and tamarind-chili dipping glaze."
+            },
+            {
+                name: "24-Hour Braised Short Rib & Smoked Jollof",
+                category: "mains",
+                price: "₦24,500",
+                tag: "House Signature",
+                desc: "Fall-off-the-bone beef short rib glazed in palm-wine reduction over firewood-smoked Port Harcourt party jollof."
+            },
+            {
+                name: "Flame-Kissed Croaker & Native Herb Sauce",
+                category: "mains",
+                price: "₦22,000",
+                tag: "Rivers Catch",
+                desc: "Whole butterflied coastal croaker marinated in scent leaf, uziza, and garlic oil, served with roasted yam wedges."
+            },
+            {
+                name: "Herb-Crusted Lamb Rack",
+                category: "mains",
+                price: "₦28,500",
+                tag: "Premium Cut",
+                desc: "Pan-seared lamb chops with sweet potato fondant, sautéed green beans, and hibiscus-peppercorn jus."
+            },
+            {
+                name: "Banga & Seafood Linguine",
+                category: "fusion",
+                price: "₦21,500",
+                tag: "Afro-Fusion",
+                desc: "Al dente pasta tossed in a velvety palm-fruit and beletete reduction with calamari, prawns, and parmesan snow."
+            },
+            {
+                name: "Asun & Truffle Mushroom Risotto",
+                category: "fusion",
+                price: "₦23,000",
+                tag: "Guest Favourite",
+                desc: "Creamy arborio rice folded with smoky habanero-roasted goat meat, wild mushrooms, and aged pecorino."
+            },
+            {
+                name: "Canopy Sunset Zobo Spritz",
+                category: "drinks",
+                price: "₦7,500",
+                tag: "Signature Cocktail",
+                desc: "Spiced hibiscus reduction, aged dark rum, fresh pineapple, ginger zest, and sparkling prosecco float."
+            },
+            {
+                name: "Old GRA Botanical Palm Sour",
+                category: "drinks",
+                price: "₦8,000",
+                tag: "Craft Cocktail",
+                desc: "London dry gin, clarified palm wine, lemongrass syrup, fresh lime, and aromatic bitters."
+            },
+            {
+                name: "Emerald Ginger & Cucumber Cooler",
+                category: "drinks",
+                price: "₦5,500",
+                tag: "Zero-Proof Mocktail",
+                desc: "Cold-pressed cucumber, fiery Nigerian ginger, mint leaves, elderflower tonic, and crushed ice."
+            }
+        ];
+
+        // Render Menu Items
+        function filterMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            const tabs = document.querySelectorAll('.menu-tab');
+
+            tabs.forEach(tab => {
+                if (tab.dataset.category === category) {
+                    tab.className = "menu-tab active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-amberwood-400 text-canopy-950 shadow-md";
+                } else {
+                    tab.className = "menu-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/5 text-stone-300 hover:bg-white/10 border border-white/10";
+                }
+            });
+
+            const filtered = category === 'all' 
+                ? menuItems 
+                : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="p-6 rounded-3xl bg-canopy-900/60 hover:bg-canopy-900 border border-white/10 hover:border-amberwood-400/30 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amberwood-500/15 text-amberwood-300 font-semibold mb-2">
+                                    ${item.tag}
+                                </span>
+                                <h3 class="font-serif text-2xl font-bold text-white group-hover:text-amberwood-300 transition-colors">${item.name}</h3>
+                            </div>
+                            <span class="font-sans font-bold text-base sm:text-lg text-amberwood-400 shrink-0">${item.price}</span>
+                        </div>
+                        <p class="text-stone-400 text-sm leading-relaxed mt-2.5">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Live Operating Hours Evaluator (WAT / Africa/Lagos)
+        // Schedule:
+        // Tuesday (2) - Friday (5): 11:00 AM – 11:00 PM (11 to 23)
+        // Monday (1), Saturday (6), Sunday (0): 1:00 PM – 11:00 PM (13 to 23)
+        function updateOperatingStatus() {
+            const schedule = [
+                { day: "Sunday", short: "Sun", openHour: 13, closeHour: 23, label: "1:00 PM – 11:00 PM" },
+                { day: "Monday", short: "Mon", openHour: 13, closeHour: 23, label: "1:00 PM – 11:00 PM" },
+                { day: "Tuesday", short: "Tue", openHour: 11, closeHour: 23, label: "11:00 AM – 11:00 PM" },
+                { day: "Wednesday", short: "Wed", openHour: 11, closeHour: 23, label: "11:00 AM – 11:00 PM" },
+                { day: "Thursday", short: "Thu", openHour: 11, closeHour: 23, label: "11:00 AM – 11:00 PM" },
+                { day: "Friday", short: "Fri", openHour: 11, closeHour: 23, label: "11:00 AM – 11:00 PM" },
+                { day: "Saturday", short: "Sat", openHour: 13, closeHour: 23, label: "1:00 PM – 11:00 PM" }
+            ];
+
+            // Convert current time to Port Harcourt (Africa/Lagos, UTC+1)
+            const now = new Date();
+            const lagosTime = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
+            const dayIndex = lagosTime.getDay();
+            const currentHour = lagosTime.getHours() + lagosTime.getMinutes() / 60;
+            const today = schedule[dayIndex];
+
+            const statusDot = document.getElementById('live-status-dot');
+            const statusText = document.getElementById('live-status-text');
+            const heroSummary = document.getElementById('hero-hours-summary');
+            const scheduleBadge = document.getElementById('schedule-badge');
+
+            const formatHour = (h) => h === 11 ? "11:00 AM" : "1:00 PM";
+
+            if (currentHour >= today.openHour && currentHour < today.closeHour) {
+                statusDot.className = "h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse";
+                statusText.textContent = `Open Now • Closes at 11:00 PM (${today.day})`;
+                heroSummary.textContent = `Open Now (${today.label})`;
+                scheduleBadge.textContent = "Open Now";
+                scheduleBadge.className = "text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold";
+            } else if (currentHour < today.openHour) {
+                statusDot.className = "h-2.5 w-2.5 rounded-full bg-amber-400";
+                statusText.textContent = `Closed · Opens ${formatHour(today.openHour)} Today`;
+                heroSummary.textContent = `Opens ${formatHour(today.openHour)} Today`;
+                scheduleBadge.textContent = `Opens ${formatHour(today.openHour)}`;
+                scheduleBadge.className = "text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold";
+            } else {
+                const tomorrow = schedule[(dayIndex + 1) % 7];
+                statusDot.className = "h-2.5 w-2.5 rounded-full bg-rose-400";
+                statusText.textContent = `Closed · Opens ${formatHour(tomorrow.openHour)} ${tomorrow.short}`;
+                heroSummary.textContent = `Opens ${formatHour(tomorrow.openHour)} (${tomorrow.short})`;
+                scheduleBadge.textContent = "Closed for Tonight";
+                scheduleBadge.className = "text-xs px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold";
+            }
+
+            // Render Weekly List
+            const hoursList = document.getElementById('hours-list');
+            hoursList.innerHTML = schedule.map((item, idx) => {
+                const isToday = idx === dayIndex;
+                return `
+                    <li class="flex items-center justify-between py-2 px-3 rounded-xl ${isToday ? 'bg-amberwood-500/15 border border-amberwood-400/30 text-white font-semibold' : 'text-stone-400 border-b border-white/5'}">
+                        <span>${item.day} ${isToday ? '<span class="text-[10px] uppercase tracking-wider ml-1.5 text-amberwood-400">(Today)</span>' : ''}</span>
+                        <span>${item.label}</span>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // Modal & Mobile Drawer Controls
+        function openBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Toast Feedback
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-banner');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-x-[150%]');
+            setTimeout(() => {
+                toast.classList.add('translate-x-[150%]');
+            }, 4500);
+        }
+
+        // Handle WhatsApp Reservation Submission
+        function handleReservationSubmit(event, source) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.guestName.value.trim();
+            const phone = form.guestPhone.value.trim();
+            const date = form.resDate.value;
+            const time = form.resTime.value;
+            const guests = form.resGuests.value;
+            const seating = form.resSeating.value;
+            const notes = form.resNotes.value.trim();
+
+            const message = [
+                `Hello *Treehouseafriq*! 🌿`,
+                `I would like to reserve a table:`,
+                `• *Name:* ${name}`,
+                `• *Phone:* ${phone}`,
+                `• *Date:* ${date}`,
+                `• *Time:* ${time}`,
+                `• *Guests:* ${guests}`,
+                `• *Seating:* ${seating}`,
+                notes ? `• *Notes:* ${notes}` : null
+            ].filter(Boolean).join('\n');
+
+            const whatsappUrl = `https://wa.me/2349111122007?text=${encodeURIComponent(message)}`;
+
+            if (source === 'modal') closeBookingModal();
+            showToast("Connecting to WhatsApp", "Redirecting to Treehouseafriq host desk (0911 112 2007)...");
+
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank', 'noopener');
+            }, 600);
+        }
+
+        // Set default date inputs to today
+        function setDefaultDates() {
+            const todayISO = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                input.min = todayISO;
+                input.value = todayISO;
+            });
+        }
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            filterMenu('all');
+            updateOperatingStatus();
+            setDefaultDates();
+        });
+    </script>
+</body>
+</html>
